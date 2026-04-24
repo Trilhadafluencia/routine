@@ -1,0 +1,230 @@
+import React, { useState } from 'react';
+import { BookOpen, Repeat, CheckCircle, Award, List, Headphones, ExternalLink, MessageSquare } from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('transcript'); 
+  const [completedSteps, setCompletedSteps] = useState({});
+
+  // Paleta de cores personalizada
+  const colors = {
+    darkBlue: '#0a2742',
+    lightBlue: '#a8c4dc',
+    offWhite: '#fffbf6',
+    terracotta: '#a61e00',
+    champagne: '#e2b07e',
+  };
+
+  const shadowingSteps = [
+    { id: 1, text: "I'm Alexandra Zatarain and I'm the co-founder of Eight.", focus: "Contrações (I'm) e fluidez na apresentação." },
+    { id: 2, text: "Matteo prepares a glass of water, lemon, and turmeric while I check our sleep stats in the Eight app.", focus: "Entonação de lista e pronúncia de 'stats'." },
+    { id: 3, text: "We exercise in the morning, which powers us through the day and improves our sleep quality.", focus: "Word linking: 'powers-us' e 'through-the-day'." },
+    { id: 4, text: "We gain 20 to 30 minutes from avoiding the subway.", focus: "Números e a preposição 'from'." },
+    { id: 5, text: "I keep team meetings brief by focusing on what's working, what's not, and what's next.", focus: "Ritmo triádico (três partes iguais)." },
+    { id: 6, text: "Sleep is the means to an end for a productive life.", focus: "Ênfase na palavra 'means' e 'end'." }
+  ];
+
+  const vocabulary = [
+    { term: "Co-founder", definition: "Cofundador(a) - co-fundador da empresa." },
+    { term: "Commute", definition: "Trajeto - o percurso diário entre casa e trabalho." },
+    { term: "Catch up", definition: "Atualizar-se - colocar as informações ou conversas em dia." },
+    { term: "KPIs", definition: "Key Performance Indicators - indicadores de sucesso." },
+    { term: "Brainstorm", definition: "Tempestade de ideias - gerar ideias criativas em conjunto." },
+    { term: "Means to an end", definition: "Um meio para um fim - algo necessário para atingir um objetivo maior." }
+  ];
+
+  const toggleComplete = (id) => {
+    setCompletedSteps(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const TabButton = ({ id, label, icon: Icon }) => (
+    <button
+      onClick={() => setActiveTab(id)}
+      className={`flex items-center gap-2 px-5 py-4 font-bold transition-all duration-300 border-b-4 ${
+        activeTab === id 
+        ? `text-[#0a2742] border-[#a61e00] bg-white` 
+        : `text-gray-400 border-transparent hover:text-[#0a2742] hover:bg-gray-50`
+      }`}
+    >
+      <Icon size={18} />
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="min-h-screen font-sans" style={{ backgroundColor: colors.offWhite }}>
+      {/* Header Fixo */}
+      <header className="bg-white border-b-2 shadow-sm sticky top-0 z-20" style={{ borderColor: colors.champagne }}>
+        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center">
+          <div>
+            <h1 className="text-2xl font-black uppercase tracking-tight" style={{ color: colors.darkBlue }}>
+              Inglês Imersivo <span style={{ color: colors.terracotta }}>/ Shadowing</span>
+            </h1>
+          </div>
+          <div className="flex items-center gap-4 mt-2 md:mt-0">
+             <span className="text-xs font-bold px-3 py-1 rounded bg-gray-100 text-gray-500 uppercase">Alexandra Zatarain</span>
+             <div className="h-4 w-[2px] bg-gray-200"></div>
+             <span className="text-xs font-bold px-3 py-1 rounded" style={{ backgroundColor: colors.lightBlue, color: colors.darkBlue }}>FORBES SERIES</span>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-8 p-0 lg:p-8">
+        
+        {/* Lado Esquerdo: Vídeo Fixo */}
+        <section className="lg:col-span-5 relative">
+          <div className="lg:sticky lg:top-28 space-y-6">
+            <div className="bg-[#000] shadow-2xl aspect-video lg:rounded-2xl overflow-hidden border-4" style={{ borderColor: colors.darkBlue }}>
+              <iframe
+                width="100%"
+                height="100%"
+                src="https://www.youtube.com/embed/wufFIb8O2N4"
+                title="Forbes Video"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+            
+            <div className="hidden lg:block p-6 rounded-2xl bg-white border border-gray-200 shadow-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 rounded-lg" style={{ backgroundColor: colors.lightBlue }}>
+                  <Headphones size={20} style={{ color: colors.darkBlue }} />
+                </div>
+                <h3 className="font-bold text-lg" style={{ color: colors.darkBlue }}>Instruções de Treino</h3>
+              </div>
+              <ul className="space-y-4 text-sm text-gray-600">
+                <li className="flex gap-3">
+                  <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" style={{ backgroundColor: colors.terracotta }}>1</span>
+                  <span><strong>Escuta Ativa:</strong> Leia o "Texto Corrido" enquanto ouve para mapear as pausas da Alexandra.</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" style={{ backgroundColor: colors.terracotta }}>2</span>
+                  <span><strong>Sincronia:</strong> Use a aba "Shadowing" para repetir as frases principais em tempo real.</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" style={{ backgroundColor: colors.terracotta }}>3</span>
+                  <span><strong>Grave-se:</strong> Compare a sua velocidade com a do vídeo original.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Lado Direito: Conteúdo de Estudo (Scrollable) */}
+        <section className="lg:col-span-7 mt-8 lg:mt-0">
+          <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 flex flex-col min-h-[600px]">
+            {/* Navegação Interna */}
+            <nav className="flex bg-gray-50 border-b">
+              <TabButton id="transcript" label="Texto Corrido" icon={List} />
+              <TabButton id="shadowing" label="Treino Shadowing" icon={Repeat} />
+              <TabButton id="vocabulary" label="Vocabulário" icon={BookOpen} />
+            </nav>
+
+            <div className="p-8">
+              {activeTab === 'transcript' && (
+                <article className="animate-in fade-in duration-500">
+                  <div className="flex items-center gap-2 mb-8">
+                    <MessageSquare size={18} style={{ color: colors.terracotta }} />
+                    <span className="text-sm font-black uppercase tracking-widest text-gray-400">Full Transcript</span>
+                  </div>
+                  <div className="space-y-8 text-xl leading-relaxed text-gray-800 font-serif italic">
+                    <p className="border-l-4 pl-6" style={{ borderColor: colors.champagne }}>
+                      "I'm Alexandra Zatarain and I'm the co-founder of Eight. My husband and I co-founded the company so our morning routine is spent together. Most mornings I'm awake by seven."
+                    </p>
+                    <p className="border-l-4 pl-6" style={{ borderColor: colors.lightBlue }}>
+                      "Matteo prepares a glass of water lemon and turmeric while I check our sleep stats in the Eight app. I don't drink coffee so the espresso is from Matteo only. We exercise in the morning which powers us through the day and improves our sleep quality."
+                    </p>
+                    <p className="border-l-4 pl-6" style={{ borderColor: colors.champagne }}>
+                      "After that we get ready and hop on our Vespa to commute to work. We gain 20 to 30 minutes from avoiding the subway. We use this time to grab breakfast together while catching up on the priorities of the marketing team."
+                    </p>
+                    <p className="border-l-4 pl-6" style={{ borderColor: colors.lightBlue }}>
+                      "I keep team meetings brief by focusing on what's working, what's not, and what's next. I grab a late lunch and spend an hour at my desk to catch up on emails... We're in bed by 10:30. Sleep is the means to an end for a productive life."
+                    </p>
+                  </div>
+                  
+                  <div className="mt-12 p-6 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50">
+                    <p className="text-center text-sm text-gray-500 font-medium">
+                      Dica: Tente ler acompanhando o vídeo na velocidade 1.0x para testar o seu limite.
+                    </p>
+                  </div>
+                </article>
+              )}
+
+              {activeTab === 'shadowing' && (
+                <div className="space-y-4 animate-in slide-in-from-right duration-300">
+                  <header className="flex justify-between items-center mb-6">
+                    <h4 className="font-bold text-[#0a2742] text-lg">Segmentos Selecionados</h4>
+                    <div className="flex items-center gap-2 text-sm font-bold text-gray-400">
+                      Progresso: <span style={{ color: colors.terracotta }}>{Object.values(completedSteps).filter(Boolean).length} / {shadowingSteps.length}</span>
+                    </div>
+                  </header>
+                  
+                  {shadowingSteps.map((step) => (
+                    <div 
+                      key={step.id} 
+                      className={`group p-6 rounded-2xl border-2 transition-all cursor-pointer ${completedSteps[step.id] ? 'border-green-200 bg-green-50' : 'border-gray-100 bg-white hover:border-[#a8c4dc] shadow-sm'}`}
+                      onClick={() => toggleComplete(step.id)}
+                    >
+                      <div className="flex justify-between items-start gap-4">
+                        <div className="space-y-2">
+                          <p className="text-xl font-bold leading-snug text-[#0a2742]">"{step.text}"</p>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] font-black uppercase bg-gray-100 px-2 py-0.5 rounded text-gray-400">Focus point</span>
+                            <p className="text-sm text-gray-500 font-medium">{step.focus}</p>
+                          </div>
+                        </div>
+                        {completedSteps[step.id] ? (
+                          <div className="p-1 bg-green-500 rounded-full text-white">
+                            <CheckCircle size={24} />
+                          </div>
+                        ) : (
+                          <div className="w-8 h-8 rounded-full border-2 border-gray-200 group-hover:border-[#a8c4dc] flex items-center justify-center transition-colors">
+                            <span className="text-[10px] font-bold text-gray-300">{step.id}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {activeTab === 'vocabulary' && (
+                <div className="grid grid-cols-1 gap-6 animate-in fade-in duration-300">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {vocabulary.map((v, i) => (
+                      <div key={i} className="p-6 rounded-2xl border bg-gray-50 hover:bg-white hover:shadow-md transition-all border-gray-100">
+                        <h5 className="font-black text-[#a61e00] text-lg mb-2 uppercase tracking-tight">{v.term}</h5>
+                        <p className="text-gray-600 text-sm leading-relaxed">{v.definition}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="p-8 bg-gray-50 border-t mt-auto">
+              <button 
+                className="w-full py-5 rounded-2xl text-white font-black text-xl shadow-xl flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                style={{ backgroundColor: colors.terracotta }}
+                onClick={() => {
+                  const count = Object.values(completedSteps).filter(Boolean).length;
+                  alert(count === shadowingSteps.length ? "Excelente! Completou todo o treino lateral!" : `Ainda faltam alguns passos. Já treinou ${count} segmentos.`);
+                }}
+              >
+                <Award size={24} /> CONCLUIR SESSÃO
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="py-12 text-center">
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-300">
+          Immersive Learning Experience • Forbes x Zatarain • 2024
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
